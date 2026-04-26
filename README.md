@@ -42,7 +42,8 @@ Upgrade dari Notes App Minggu 7 dengan menambahkan **Koin Dependency Injection**
 ---
 
  ## Arsitektur
- 
+
+```
 commonMain/
 ├── data/
 │   ├── AppSettings.kt
@@ -76,5 +77,5 @@ iosMain/
     ├── DeviceInfo.ios.kt         # actual stub (NEW)
     ├── NetworkMonitor.ios.kt     # actual stub (NEW)
     └── BatteryInfo.ios.kt        # actual stub (NEW)
-
+```
 ---
