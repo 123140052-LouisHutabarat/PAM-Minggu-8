@@ -1,35 +1,80 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# Notes App - Minggu 8 PAM
+## Platform-Specific Features: expect/actual dan Dependency Injection
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+**Nama** : Louis Hutabarat
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+**NIM** : 123140052 
+ 
+Upgrade dari Notes App Minggu 7 dengan menambahkan **Koin Dependency Injection**, **DeviceInfo**, **NetworkMonitor**, dan **BatteryInfo** menggunakan pattern expect/actual dari Kotlin Multiplatform.
 
-### Build and Run Android Application
-
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
-
-### Build and Run iOS Application
-
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+##  Link Tambahan
+* **Link Google Drive (APK/Dokumentasi)**: [Klik di sini untuk mengakses](https://drive.google.com/drive/folders/1XicvDBMbmz8gUbtuc83Ny6hAGRkkTRi6?usp=sharing)
 
 ---
+ 
+## Screenshots
+ 
+| Device Info | Network Indicator |
+|---|---|
+| ![News List](https://github.com/user-attachments/assets/a9368bc2-db9c-48e6-acee-a346143d6afb) | ![Network Off](https://github.com/user-attachments/assets/8a21f43c-55d6-409e-a106-21e4bc9c613c) |
+ 
+---
+ 
+## Fitur Baru Minggu 8
+ 
+### Koin Dependency Injection
+- Seluruh dependencies di-inject melalui Koin
+- commonModule berisi semua definisi dependency
+- androidModule berisi implementasi platform Android
+- Tidak ada lagi pembuatan objek manual di App.kt
+### DeviceInfo (expect/actual)
+- Menampilkan nama perangkat, versi OS, dan versi aplikasi
+- Ditampilkan di halaman **Settings**
+- Android: menggunakan Build.MODEL, Build.VERSION
+### NetworkMonitor (expect/actual)
+- Memantau status koneksi internet secara real-time
+- Menampilkan **banner merah** saat offline
+- Android: menggunakan ConnectivityManager
+### BatteryInfo (expect/actual) — Bonus
+- Menampilkan level baterai dan status charging
+- Ditampilkan di halaman **Settings**
+- Android: menggunakan BatteryManager
+---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+ ## Arsitektur
+ 
+commonMain/
+├── data/
+│   ├── AppSettings.kt
+│   └── NoteRepository.kt
+├── db/
+│   ├── DatabaseDriverFactory.kt  # expect class
+│   ├── DeviceInfo.kt             # expect class (NEW)
+│   ├── NetworkMonitor.kt         # expect class (NEW)
+│   └── BatteryInfo.kt            # expect class (NEW)
+├── di/
+│   └── AppModule.android.kt      # Koin modules (NEW)
+├── ViewModel/
+│   ├── NotesViewModel.kt
+│   ├── SettingsViewModel.kt      # extend ViewModel (updated)
+│   ├── ProfileViewModel.kt
+│   └── NewsViewModel.kt
+└── UI/
+    ├── App.kt                    # Koin inject (updated)
+    ├── NotesScreens.kt           # + DeviceInfo UI (updated)
+    └── NewsScreens.kt
+ 
+androidMain/
+└── db/
+    ├── DatabaseDriverFactory.android.kt
+    ├── DeviceInfo.android.kt     # actual (NEW)
+    ├── NetworkMonitor.android.kt # actual (NEW)
+    └── BatteryInfo.android.kt    # actual (NEW)
+ 
+iosMain/
+└── db/
+    ├── DeviceInfo.ios.kt         # actual stub (NEW)
+    ├── NetworkMonitor.ios.kt     # actual stub (NEW)
+    └── BatteryInfo.ios.kt        # actual stub (NEW)
+
+---
